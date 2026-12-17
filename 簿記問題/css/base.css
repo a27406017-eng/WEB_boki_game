@@ -1,0 +1,856 @@
+/**
+ * base.css ― 全画面で共通のスタイル
+ *   変数 / 共通部品(名前札・再生ボタン) / タイトル / メニュー / モーダル / 縦向き警告
+ */
+
+:root {
+  --color-bg: #173a2d;
+  --color-title-bg: #dbe5df;
+  --color-green: #2d6a4f;
+  --color-green-dark: #1b4332;
+  --color-accent: #ffd166;
+  --overlay: rgba(0, 0, 0, 0.8);
+  --edge: clamp(10px, 3vw, 40px);
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  overflow-x: hidden;
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  min-height: 100vh;
+  height: 100dvh;
+  background-color: var(--color-bg);
+  background-image: url("../img/%E8%83%8C%E6%99%AF.png");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  content: "";
+}
+
+body:has(#quizPanel:not(.hidden)),
+body:has(#endingPanel:not(.hidden)),
+body:has(#bonusEndingPanel:not(.hidden)) {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #b7e4c7;
+  background-image: none;
+}
+
+/* 表示/非表示の切り替えは、すべてこのクラスで行う */
+.hidden {
+  display: none !important;
+}
+
+/* ===== 共通部品 ===== */
+
+/* 話者の名前札(ストーリーと遊び方の両方で使う) */
+.name-tag {
+  position: absolute;
+  top: clamp(12px, 2vw, 24px);
+  z-index: 2;
+  padding: 4px 12px;
+  border-bottom: 2px solid currentColor;
+  font-size: clamp(15px, 3vw, 24px);
+  font-weight: bold;
+}
+
+.name-tag.speaker-protagonist {
+  left: clamp(12px, 3vw, 40px);
+}
+
+.name-tag.speaker-fairy {
+  left: clamp(12px, 3vw, 40px);
+}
+
+.name-tag.speaker-third-person {
+  left: clamp(12px, 3vw, 40px);
+}
+
+.name-tag.speaker-unknown {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 速度・一時停止ボタンの置き場(吹き出しの右上) */
+.playback-controls {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.playback-controls button[aria-pressed="true"] {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.playback-controls button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  border-radius: 8px;
+  color: #fff8dc;
+  font: inherit;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: bold;
+  background: rgba(27, 67, 50, 0.9);
+  cursor: pointer;
+}
+
+/* ===== タイトル画面 ===== */
+#title-section {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  overflow: hidden;
+  justify-content: center;
+  gap: clamp(6px, 1vh, 12px);
+  padding: clamp(24px, 5vh, 64px) clamp(20px, 8vw, 120px);
+  text-align: center;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      #397757 0%,
+      #2f6649 24%,
+      #23513d 46%,
+      #1c4434 64%,
+      #173a2d 82%,
+      #0f2c21 100%
+    );
+}
+
+#title-section::before {
+  display: none;
+}
+
+#title-section h1 {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(760px, 90vw);
+  min-height: 150px;
+  margin: 0 0 clamp(8px, 1.5vh, 18px);
+  color: #fff8dc;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(34px, 5vw, 68px);
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 3px 4px 0 #1b4332, 0 0 16px rgba(255, 209, 102, 0.35);
+}
+
+#title-section button {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: min(360px, 52vw);
+  min-height: 58px;
+  margin: 0;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 0;
+  color: #fff8dc;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(18px, 2.2vw, 28px);
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 160ms ease, transform 160ms ease, text-shadow 160ms ease;
+}
+
+#title-section #start-or-continue-btn {
+  font-size: clamp(16px, 2vw, 25px);
+}
+
+#title-section button::before {
+  position: absolute;
+  top: 50%;
+  color: var(--color-accent);
+  content: "▶";
+  font-size: 0.65em;
+  opacity: 0;
+  pointer-events: none;
+  left: 10%;
+  transform: translateY(-50%) scale(0.5);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+#title-section button:hover,
+#title-section button:focus-visible {
+  color: var(--color-accent);
+  text-shadow: 0 0 12px rgba(255, 209, 102, 0.55);
+  transform: translateY(-3px);
+}
+
+#title-section button:hover::before,
+#title-section button:focus-visible::before,
+#title-section #start-or-continue-btn:hover::before,
+#title-section #start-or-continue-btn:focus-visible::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+#title-section button:active {
+  transform: translateY(1px);
+}
+
+#challengeSetup {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  overflow-y: auto;
+  background: var(--overlay);
+}
+
+#challengeMode {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  overflow-y: auto;
+  background: var(--overlay);
+}
+
+#challengeMode > div {
+  display: flex;
+  width: min(760px, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px;
+  border: 3px solid #8b5e3c;
+  border-radius: 12px;
+  color: #3d2b1f;
+  text-align: center;
+  background: #fff8dc;
+  box-shadow: 0 8px 0 rgba(87, 54, 35, 0.45);
+}
+
+#challengeMode h2 {
+  margin: 0 0 4px;
+}
+
+#challengeModeError {
+  min-height: 1.2em;
+  margin: 0;
+  color: #b23a48;
+  font-weight: bold;
+}
+
+#challengeMode h3 {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 22px);
+}
+
+.challenge-level-group {
+  width: 100%;
+}
+
+.challenge-type-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#challengeMode button {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 2px solid #8b5e3c;
+  border-radius: 8px;
+  color: #3d2b1f;
+  font: inherit;
+  font-weight: bold;
+  background: #e9c46a;
+  cursor: pointer;
+}
+
+#challengeMode > div > #challengeModeHomeButton {
+  width: min(300px, 100%);
+  margin-top: 4px;
+}
+
+#challengeMode button:hover,
+#challengeMode button:focus-visible {
+  background: #fef0b8;
+}
+
+#challengeSelectionSummary {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+#challengeSetup form {
+  width: min(440px, 100%);
+  padding: 20px;
+  border: 3px solid #8b5e3c;
+  border-radius: 12px;
+  color: #3d2b1f;
+  text-align: center;
+  background: #fff8dc;
+  box-shadow: 0 8px 0 rgba(87, 54, 35, 0.45);
+}
+
+#challengeSetup h2 {
+  margin: 0 0 10px;
+}
+
+#challengeSetup p {
+  margin: 8px 0 12px;
+}
+
+#challengeSetup label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+#challengeQuestionCount {
+  width: 120px;
+  padding: 8px;
+  border: 2px solid #8b5e3c;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+#challengeQuestionCount[aria-invalid="true"] {
+  border-color: #b23a48;
+}
+
+#challengeSetupError {
+  min-height: 1.5em;
+  color: #b23a48;
+  font-weight: bold;
+}
+
+#challengeSetup form > div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#challengeSetup button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid #8b5e3c;
+  border-radius: 8px;
+  color: #3d2b1f;
+  font: inherit;
+  font-weight: bold;
+  background: #e9c46a;
+  cursor: pointer;
+}
+
+#challengeSetup button:hover,
+#challengeSetup button:focus-visible {
+  background: #fef0b8;
+}
+
+#titleProtagonist {
+  position: absolute;
+  right: clamp(-180px, -13vw, 24px);
+  bottom: -310px;
+  z-index: 0;
+  width: auto;
+  height: min(360vh, 1066px);
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom;
+  filter:
+    saturate(0.78)
+    brightness(0.93)
+    contrast(0.92)
+    drop-shadow(0 15px 46px rgba(7, 42, 29, 0.26));
+}
+
+@media (max-width: 700px) {
+  #title-section {
+    padding-inline: 16px;
+    background:
+      radial-gradient(
+        circle at 0% 0%,
+        #397757 0%,
+        #2f6649 25%,
+        #23513d 48%,
+        #1c4434 66%,
+        #173a2d 84%,
+        #0f2c21 100%
+      );
+  }
+
+  #title-section h1,
+  #title-section button {
+    width: min(88vw, 360px);
+  }
+
+  #title-section h1 {
+    min-height: 130px;
+    font-size: clamp(32px, 9vw, 52px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  body:has(#quizPanel:not(.hidden)),
+  body:has(#endingPanel:not(.hidden)),
+  body:has(#bonusEndingPanel:not(.hidden)) {
+    padding: 6px 90px 6px 12px;
+  }
+
+  #title-section {
+    gap: clamp(2px, 0.8dvh, 6px);
+    padding: clamp(8px, 2.5dvh, 16px) 16px;
+  }
+
+  #title-section h1 {
+    width: min(520px, 60vw);
+    min-height: 0;
+    margin: 0 0 clamp(4px, 1.5dvh, 8px);
+    font-size: clamp(22px, 7.5dvh, 42px);
+  }
+
+  #title-section button {
+    width: min(240px, 38vw);
+    min-height: clamp(30px, 8.8dvh, 44px);
+    padding: clamp(3px, 1dvh, 7px) 14px;
+    font-size: clamp(13px, 3.8dvh, 20px);
+  }
+
+  #title-section #start-or-continue-btn {
+    font-size: clamp(12px, 3.5dvh, 18px);
+  }
+
+  #titleProtagonist {
+    top: 6dvh;
+    right: calc(4vw - 27.5dvh);
+    bottom: auto;
+    height: 124dvh;
+  }
+
+  #menu-btn,
+  #sound-btn {
+    top: 6px;
+    width: 34px;
+    height: 34px;
+  }
+
+  #menu-btn {
+    right: 6px;
+    padding: 6px 5px;
+  }
+
+  #menu-btn span {
+    margin: 3px 0;
+  }
+
+  #sound-btn {
+    right: 46px;
+  }
+
+  .sound-icon {
+    width: 22px;
+    height: 18px;
+  }
+
+  .name-tag {
+    top: 6px;
+    padding: 2px 10px;
+    font-size: clamp(12px, 3.2dvh, 16px);
+  }
+
+  .playback-controls {
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  .playback-controls button {
+    min-height: 30px;
+    padding: 3px 9px;
+    font-size: clamp(11px, 2.9dvh, 14px);
+  }
+
+  #challengeMode {
+    padding: 6px 88px 6px 12px;
+  }
+
+  #challengeMode > div {
+    max-height: calc(100dvh - 12px);
+    overflow-y: auto;
+    gap: 4px;
+    padding: 8px 12px;
+  }
+
+  #challengeMode h2 {
+    margin: 0;
+    font-size: clamp(14px, 4.2dvh, 19px);
+  }
+
+  #challengeModeError {
+    min-height: 0;
+    font-size: clamp(11px, 3dvh, 14px);
+  }
+
+  #challengeMode h3 {
+    margin-bottom: 2px;
+    font-size: clamp(12px, 3.4dvh, 15px);
+  }
+
+  .challenge-type-buttons {
+    gap: 6px;
+  }
+
+  #challengeMode button {
+    min-height: 30px;
+    padding: 3px 8px;
+    font-size: clamp(11px, 3.1dvh, 14px);
+  }
+
+  #challengeMode > div > #challengeModeHomeButton {
+    margin-top: 2px;
+  }
+
+  #challengeSetup {
+    padding: 8px 88px 8px 12px;
+  }
+
+  #challengeSetup form {
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+    padding: 10px 14px;
+  }
+
+  #challengeSetup h2 {
+    margin: 0 0 4px;
+    font-size: clamp(15px, 4.4dvh, 21px);
+  }
+
+  #challengeSetup p {
+    margin: 4px 0 6px;
+    font-size: clamp(11px, 3.1dvh, 14px);
+  }
+
+  #challengeQuestionCount {
+    padding: 4px 8px;
+    font-size: clamp(14px, 4dvh, 17px);
+  }
+
+  #challengeSetupError {
+    min-height: 1.1em;
+    margin: 4px 0 6px;
+    font-size: clamp(11px, 3dvh, 14px);
+  }
+
+  #challengeSetup button {
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: clamp(12px, 3.2dvh, 15px);
+  }
+
+  #chapterMenu {
+    gap: 6px;
+    padding: 10px 52px 10px 14px;
+  }
+
+  #chapterMenu h2 {
+    margin: 0 0 4px;
+    font-size: clamp(16px, 4.5dvh, 22px);
+  }
+
+  #chapterList,
+  .chapter-group,
+  .chapter-sub-list {
+    gap: 5px;
+  }
+
+  #chapterMenu button {
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: clamp(12px, 3.4dvh, 16px);
+  }
+
+  #chartModal {
+    padding: 8px 88px 8px 12px;
+  }
+
+  #chartContent {
+    max-height: 94dvh;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  #chartContent h2 {
+    margin: 0;
+    font-size: clamp(15px, 4.2dvh, 20px);
+  }
+
+  #chartContent img {
+    max-height: 62dvh;
+  }
+
+  #chartCloseBtn {
+    min-height: 32px;
+    padding: 4px 14px;
+    font-size: clamp(12px, 3.3dvh, 15px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 960px) {
+  body:has(#quizPanel:not(.hidden)),
+  #challengeMode,
+  #challengeSetup,
+  #chartModal {
+    padding: 8px 16px;
+  }
+}
+
+/* ===== 右上のボタン ===== */
+#menu-btn,
+#sound-btn {
+  position: fixed;
+  top: 12px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-green);
+  cursor: pointer;
+}
+
+#menu-btn {
+  right: 12px;
+  padding: 8px;
+}
+
+#menu-btn span {
+  display: block;
+  height: 3px;
+  margin: 4px 0;
+  border-radius: 2px;
+  background: #fff;
+}
+
+#sound-btn {
+  right: 68px;   /* メニューボタン(44px) + 余白(12px) の左隣 */
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fffdf2;
+  line-height: 0;
+  box-shadow: 2px 3px 0 rgba(27, 67, 50, 0.3);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+#sound-btn:hover,
+#sound-btn:focus-visible {
+  background: #3d8b67;
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+#sound-btn:active {
+  transform: translateY(1px);
+}
+
+.sound-icon {
+  width: 31px;
+  height: 24px;
+  overflow: visible;
+}
+
+.sound-speaker,
+.sound-wave {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-speaker {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+
+.sound-wave {
+  stroke-width: 2.5;
+  transition: opacity 140ms ease, transform 140ms ease;
+  transform-origin: 24px 16px;
+}
+
+#sound-btn[data-muted="true"] .sound-wave {
+  opacity: 0;
+  transform: scaleX(0.35);
+}
+
+/* ===== チャプターメニュー ===== */
+#chapterMenu {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;   /* 画面が低くてもスクロールで全部押せる */
+  background: var(--overlay);
+}
+
+/* 上下の auto で中央寄せ(はみ出したときに上が切れない) */
+#chapterMenu > :first-child {
+  margin-top: auto;
+}
+
+#chapterMenu > :last-child {
+  margin-bottom: auto;
+}
+
+#chapterMenu h2 {
+  color: #fff;
+}
+
+#chapterMenu button {
+  min-width: min(320px, 82vw);
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 2px solid #e9c46a;
+  border-radius: 10px;
+  color: #3d2b1f;
+  font: inherit;
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: bold;
+  background: linear-gradient(135deg, #fff3bf, #e9c46a);
+  box-shadow: 0 4px 0 rgba(139, 94, 60, 0.45);
+  cursor: pointer;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+#chapterMenu button:hover,
+#chapterMenu button:focus-visible {
+  filter: brightness(1.08) saturate(1.08);
+  transform: translateY(-2px);
+}
+
+#chapterMenu button:active {
+  box-shadow: 0 2px 0 rgba(139, 94, 60, 0.45);
+  transform: translateY(2px);
+}
+
+#chapterList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chapter-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.chapter-sub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 24px;
+}
+
+/* ===== 勘定科目一覧モーダル ===== */
+#chartModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--overlay);
+}
+
+#chartContent {
+  display: flex;
+  max-width: min(900px, 100%);
+  max-height: 90vh;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  overflow: auto;
+  background: #fff;
+}
+
+#chartContent img {
+  display: block;
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+/* ===== スマホを縦向きにしたときの警告 ===== */
+#orientation-lock {
+  display: none;
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  #orientation-lock {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    color: #fff;
+    text-align: center;
+    background: var(--color-green-dark);
+  }
+
+  #orientation-lock p {
+    margin: 0;
+    font-size: clamp(18px, 6vw, 28px);
+    font-weight: bold;
+  }
+}

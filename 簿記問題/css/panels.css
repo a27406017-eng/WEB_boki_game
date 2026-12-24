@@ -1,0 +1,905 @@
+/**
+ * panels.css ― 確認問題パネル と 遊び方パネル
+ */
+
+/* ===== 確認問題 ===== */
+:root {
+  --quiz-effect-button-duration: 420ms;
+  --quiz-card-effect-duration: 600ms;
+  --quiz-effect-message-duration: 1000ms;
+  --quiz-card-shake-distance: 18px;
+  --quiz-card-shake-return: 12px;
+  --quiz-card-success-lift: 18px;
+  --quiz-card-success-settle: 5px;
+  --quiz-card-success-scale: 1.03;
+  --quiz-banner-scale: 1.25;
+  --quiz-effect-border-duration: 400ms;
+  --quiz-paper-line-height: 1.8;
+  --quiz-paper-line-size: 1.8em;
+}
+
+#quizPanel {
+  position: relative;
+  box-sizing: border-box;
+  width: min(760px, calc(100% - 32px));
+  max-height: calc(100dvh - 24px);
+  margin: 16px auto;
+  padding: 0;
+  overflow-x: clip;
+  overflow-y: auto;
+  border: 3px solid #8b5e3c;
+  border-radius: 12px;
+  color: #25352e;
+  text-align: center;
+  background:
+    linear-gradient(rgba(255, 253, 242, 0.96), rgba(255, 249, 224, 0.96)),
+    repeating-linear-gradient(0deg, rgba(139, 94, 60, 0.06) 0 2px, transparent 2px 7px);
+  box-shadow: 0 8px 0 rgba(87, 54, 35, 0.55), 0 16px 30px rgba(37, 53, 46, 0.28);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#endingPanel,
+#bonusEndingPanel {
+  width: min(760px, calc(100% - 32px));
+  margin: 16px auto;
+  padding: clamp(24px, 4vw, 48px);
+  border: 3px solid #8b5e3c;
+  border-radius: 12px;
+  color: #25352e;
+  text-align: center;
+  background:
+    linear-gradient(rgba(255, 253, 242, 0.96), rgba(255, 249, 224, 0.96)),
+    repeating-linear-gradient(0deg, rgba(139, 94, 60, 0.06) 0 2px, transparent 2px 7px);
+  box-shadow: 0 8px 0 rgba(87, 54, 35, 0.55), 0 16px 30px rgba(37, 53, 46, 0.28);
+}
+
+.ending-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.ending-card h2,
+.ending-card p {
+  margin: 0;
+}
+
+.ending-label {
+  color: #2d6a4f;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+#endingScore {
+  font-weight: 900;
+}
+
+#endingAccuracy {
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+#endingPanel button,
+#bonusEndingPanel button {
+  width: min(420px, 100%);
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid #8b5e3c;
+  border-radius: 8px;
+  color: #254b3b;
+  font: inherit;
+  font-weight: bold;
+  background: #fffdf2;
+  box-shadow: 3px 4px 0 rgba(139, 94, 60, 0.3);
+  cursor: pointer;
+}
+
+#endingPanel button:hover,
+#endingPanel button:focus-visible,
+#bonusEndingPanel button:hover,
+#bonusEndingPanel button:focus-visible {
+  background: #fef0b8;
+}
+
+#quizPanel .quiz-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 9px;
+  background: inherit;
+}
+
+#quizQuestion,
+#quizChoices,
+#quizHint,
+#quizResult {
+  max-width: 100%;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 14px;
+}
+
+.quiz-tab {
+  box-sizing: border-box;
+  min-width: 116px;
+  padding: 8px 18px 12px;
+  border: 3px solid #8b5e3c;
+  border-bottom: 3px solid #8b5e3c;
+  border-radius: 10px 10px 0 0;
+  color: #3d2b1f;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 900;
+  text-align: left;
+  background: #e9c46a;
+  box-shadow: 4px 3px 0 rgba(139, 94, 60, 0.2);
+}
+
+#quizPanel .quiz-card > :not(.quiz-header):not(#dopamineBanner) {
+  position: relative;
+  z-index: 1;
+}
+
+#quizPanel.combo-active {
+  background:
+    linear-gradient(rgba(255, 253, 242, 0.96), rgba(255, 249, 224, 0.96)),
+    repeating-linear-gradient(0deg, rgba(139, 94, 60, 0.06) 0 2px, transparent 2px 7px);
+}
+
+#quizPanel.fever-active {
+  background:
+    linear-gradient(rgba(255, 253, 242, 0.96), rgba(255, 249, 224, 0.96)),
+    repeating-linear-gradient(0deg, rgba(139, 94, 60, 0.06) 0 2px, transparent 2px 7px);
+}
+
+#dopamineBanner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  display: block;
+  width: calc(100% - 32px);
+  max-width: none;
+  color: transparent;
+  font-size: clamp(48px, 10vw, 88px);
+  font-weight: 900;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  text-shadow: 2px 3px 0 rgba(255, 253, 242, 0.9), 0 2px 8px rgba(61, 43, 31, 0.25);
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+#dopamineBanner.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(var(--quiz-banner-scale));
+}
+
+#dopamineBanner.result-message-correct {
+  color: #2d6a4f;
+}
+
+#dopamineBanner.result-message-wrong {
+  color: #b23a48;
+}
+
+#quizPanel.answer-success {
+  animation: quiz-card-success var(--quiz-card-effect-duration) ease-out;
+}
+
+#quizPanel.answer-failure {
+  animation: quiz-card-failure var(--quiz-card-effect-duration) ease-out;
+}
+
+#quizPanel.quiz-failure-branch {
+  border-color: #b23a48;
+}
+
+#quizPanel.quiz-failure-branch #quizResult {
+  color: #3d2b1f;
+  opacity: 1;
+}
+
+#quizPanel.quiz-failure-branch #nextChapterBtn {
+  border-color: #ffd166;
+  color: #3d2b1f;
+  background: #ffd166;
+}
+
+@keyframes quiz-card-success {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% {
+    transform: translateY(calc(0px - var(--quiz-card-success-lift)))
+      scale(var(--quiz-card-success-scale)) rotate(-1deg);
+  }
+  60% {
+    transform: translateY(var(--quiz-card-success-settle))
+      scale(1.01) rotate(0.7deg);
+  }
+}
+
+@keyframes quiz-card-failure {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% {
+    transform: translateX(calc(0px - var(--quiz-card-shake-distance))) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(var(--quiz-card-shake-distance)) rotate(1deg);
+  }
+  60% {
+    transform: translateX(calc(0px - var(--quiz-card-shake-return))) rotate(-0.6deg);
+  }
+  80% {
+    transform: translateX(var(--quiz-card-shake-return)) rotate(0.4deg);
+  }
+}
+
+.quiz-combo {
+  display: none;
+  margin-left: 8px;
+  padding: 4px 9px;
+  border: 1px solid #b07d24;
+  border-radius: 999px;
+  color: #6b4f00;
+  font-size: 0.82rem;
+  font-weight: bold;
+  background: #fff3bf;
+  white-space: nowrap;
+}
+
+.quiz-combo.is-visible {
+  display: inline-block;
+}
+
+#quizTitle {
+  margin: 0 0 8px;
+  color: #1b4332;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(24px, 4vw, 38px);
+}
+
+#quizProgress {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: #2d6a4f;
+  font-size: 0.95rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+#quizQuestion {
+  min-height: clamp(120px, 20vh, 220px);
+  margin: 0 auto 14px;
+  padding: clamp(22px, 4vw, 38px) clamp(20px, 4vw, 48px);
+  border: 0;
+  border-left: 5px solid #c97878;
+  border-radius: 4px;
+  color: #3d2b1f;
+  font-size: clamp(17px, 2.3vw, 25px);
+  font-weight: bold;
+  text-align: left;
+  line-height: var(--quiz-paper-line-height);
+  white-space: pre-line;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--quiz-paper-line-size) - 1px),
+      rgba(119, 164, 181, 0.28) calc(var(--quiz-paper-line-size) - 1px),
+      rgba(119, 164, 181, 0.28) var(--quiz-paper-line-size)
+    ),
+    #fff8dc;
+  box-shadow: 0 2px 5px rgba(139, 94, 60, 0.16);
+}
+
+#quizPanel .quiz-hint-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(4px, 1vw, 8px);
+  margin: 0 0 14px;
+}
+
+#quizPanel .quiz-hint-buttons button {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 10px;
+  font-size: clamp(11px, 1.8vw, 14px);
+}
+
+#quizHintButton {
+  display: block;
+  border: 2px solid #b07d24;
+  border-radius: 999px;
+  color: #6b4f00;
+  background: #fff3bf;
+  box-shadow: 2px 3px 0 rgba(139, 94, 60, 0.2);
+}
+
+#quizHintButton:hover,
+#quizHintButton:focus-visible {
+  color: #3d2b1f;
+  background: #ffe69a;
+}
+
+@keyframes fever-neon {
+  from {
+    filter: saturate(1);
+  }
+  to {
+    filter: saturate(1.7) brightness(1.08);
+  }
+}
+
+#quizChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(52px, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+#quizPanel.practice-quiz #quizChoices button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 仕訳の左右を、借方は左・貸方は右に固定する */
+#quizChoices.journal-choices {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  gap: 12px;
+  width: min(440px, 100%);
+  margin: 0 auto;
+}
+
+#quizPanel[data-chapter="3"] #quizChoices.journal-choices,
+#quizPanel[data-chapter="5"] #quizChoices.journal-choices,
+#quizPanel[data-chapter="6"] #quizChoices.journal-choices,
+#quizPanel[data-chapter="7"] #quizChoices.journal-choices,
+#quizPanel[data-chapter="8"] #quizChoices.journal-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(52px, 1fr);
+  width: 100%;
+}
+
+#quizPanel button {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 2px solid #8b5e3c;
+  border-radius: 8px;
+  color: #254b3b;
+  font: inherit;
+  font-weight: bold;
+  background: #fffdf2;
+  box-shadow: 3px 4px 0 rgba(139, 94, 60, 0.3);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+#quizPanel button:hover,
+#quizPanel button:focus-visible {
+  transform: translateY(-2px) rotate(-0.3deg);
+  background: #fef0b8;
+  box-shadow: 3px 6px 0 rgba(139, 94, 60, 0.35);
+}
+
+#quizPanel button:active {
+  transform: translateY(1px);
+  box-shadow: 1px 2px 0 rgba(139, 94, 60, 0.3);
+}
+
+#quizChoices.journal-choices button {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: auto;
+  min-height: 52px;
+  min-width: 0;
+  margin: 0;
+}
+
+#quizPanel[data-chapter="3"] #quizChoices.journal-choices button,
+#quizPanel[data-chapter="5"] #quizChoices.journal-choices button,
+#quizPanel[data-chapter="6"] #quizChoices.journal-choices button,
+#quizPanel[data-chapter="7"] #quizChoices.journal-choices button,
+#quizPanel[data-chapter="8"] #quizChoices.journal-choices button {
+  width: 100%;
+  min-height: 52px;
+}
+
+#quizPanel[data-chapter="3"] #quizChoices.journal-choices .choice-debit,
+#quizPanel[data-chapter="3"] #quizChoices.journal-choices .choice-credit,
+#quizPanel[data-chapter="5"] #quizChoices.journal-choices .choice-debit,
+#quizPanel[data-chapter="5"] #quizChoices.journal-choices .choice-credit,
+#quizPanel[data-chapter="6"] #quizChoices.journal-choices .choice-debit,
+#quizPanel[data-chapter="6"] #quizChoices.journal-choices .choice-credit,
+#quizPanel[data-chapter="7"] #quizChoices.journal-choices .choice-debit,
+#quizPanel[data-chapter="7"] #quizChoices.journal-choices .choice-credit,
+#quizPanel[data-chapter="8"] #quizChoices.journal-choices .choice-debit,
+#quizPanel[data-chapter="8"] #quizChoices.journal-choices .choice-credit {
+  order: initial;
+}
+
+#quizChoices.journal-choices .choice-debit {
+  order: 1;
+}
+
+#quizChoices.journal-choices .choice-credit {
+  order: 2;
+}
+
+/* 回答後の正誤表示 */
+#quizChoices button:disabled {
+  color: #1b1b1b;
+  cursor: default;
+}
+
+#quizChoices button.is-correct {
+  border-color: var(--color-green);
+  background: #95d5b2;
+  font-weight: bold;
+}
+
+#quizChoices button.is-wrong {
+  border-color: #c9184a;
+  background: #ffccd5;
+}
+
+#quizChoices button.answer-button-correct {
+  animation: answer-button-correct var(--quiz-effect-button-duration) ease-out;
+}
+
+#quizChoices button.answer-button-wrong {
+  animation: answer-button-wrong var(--quiz-effect-button-duration) ease-out;
+}
+
+@keyframes answer-button-correct {
+  35% { transform: scale(1.15) rotate(-1deg); }
+  65% { transform: scale(1.05) rotate(1deg); }
+}
+
+@keyframes answer-button-wrong {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+
+#quizHint {
+  min-height: 1.5em;
+  margin: 0 0 14px;
+  color: #6b4f00;
+  font-weight: bold;
+  white-space: pre-line;
+}
+
+#quizHint:empty {
+  min-height: 0;
+  margin: 0 0 8px;
+}
+
+#quizResult {
+  min-height: 1.5em;
+  margin: 16px 0 8px;
+  color: #3d2b1f;
+  font-weight: bold;
+  white-space: pre-line;   /* 結果メッセージの改行を反映 */
+}
+
+#nextChapterBtn {
+  width: min(300px, 100%);
+  background: #d8f3dc;
+}
+
+@media (max-width: 560px) {
+  #quizPanel {
+    margin: 10px auto;
+  }
+
+  #quizPanel .quiz-card {
+    padding: 16px;
+  }
+
+  .quiz-tab {
+    min-width: 100px;
+    padding-inline: 12px;
+    font-size: 20px;
+  }
+
+  .quiz-header {
+    gap: 8px;
+  }
+
+  #quizProgress {
+    font-size: 0.82rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  #quizPanel {
+    --quiz-paper-line-height: 1.45;
+    --quiz-paper-line-size: 1.45em;
+    width: min(720px, 100%);
+    max-height: calc(100dvh - 12px);
+    margin: 0;
+  }
+
+  #quizPanel .quiz-card {
+    padding: 8px 12px;
+  }
+
+  .quiz-header {
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .quiz-tab {
+    min-width: 64px;
+    padding: 2px 10px 4px;
+    border-width: 2px;
+    font-size: clamp(13px, 3.6dvh, 18px);
+  }
+
+  #quizProgress {
+    padding: 2px 9px;
+    font-size: clamp(11px, 2.9dvh, 13px);
+  }
+
+  .quiz-combo {
+    margin-left: 4px;
+    padding: 2px 7px;
+    font-size: clamp(10px, 2.8dvh, 12px);
+  }
+
+  #dopamineBanner {
+    font-size: clamp(28px, 9dvh, 54px);
+  }
+
+  #quizQuestion {
+    min-height: 44px;
+    margin-bottom: 5px;
+    padding: 6px 12px;
+    font-size: clamp(12px, 3.4dvh, 17px);
+  }
+
+  #quizPanel .quiz-hint-buttons {
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  #quizPanel .quiz-hint-buttons button {
+    min-height: 26px;
+    padding: 2px 8px;
+    font-size: clamp(10px, 2.7dvh, 13px);
+  }
+
+  #quizHint {
+    margin: 0 0 5px;
+    font-size: clamp(11px, 3.1dvh, 14px);
+  }
+
+  #quizHint:empty,
+  #quizResult:empty {
+    min-height: 0;
+    margin: 0;
+  }
+
+  #quizChoices,
+  #quizChoices.journal-choices {
+    gap: 6px;
+    grid-auto-rows: minmax(34px, 1fr);
+  }
+
+  #quizChoices button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  #quizPanel button,
+  #quizPanel #quizChoices.journal-choices button,
+  #quizPanel[data-chapter] #quizChoices.journal-choices button {
+    min-height: 34px;
+    padding: 4px 10px;
+    font-size: clamp(12px, 3.2dvh, 15px);
+  }
+
+  #quizResult {
+    margin: 6px 0 5px;
+    font-size: clamp(11px, 3.1dvh, 15px);
+  }
+
+  #nextChapterBtn {
+    width: min(220px, 100%);
+    min-height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quizChoices button.answer-button-correct,
+  #quizChoices button.answer-button-wrong {
+    animation: none;
+  }
+
+  #dopamineBanner {
+    transition: none;
+    transform: translate(-50%, -50%);
+  }
+
+  #quizPanel.answer-success,
+  #quizPanel.answer-failure {
+    animation: none;
+  }
+}
+
+/* ===== 遊び方 ===== */
+#tutorialPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  margin: 0;
+  padding: clamp(24px, 6vw, 80px);
+  color: #fff;
+  text-align: center;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+#tutorialPanel,
+#haikei img {
+  width: 100%;
+  height: 100dvh;
+}
+
+#tutorialPanel h2 {
+  position: relative;
+  z-index: 2;
+  position: relative;
+  top: 56px;
+}
+
+/* 背景画像(いちばん奥) */
+#haikei {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#haikei img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: drop-shadow(0 0 20px rgba(55, 65, 60, 0.22));
+}
+
+/* 妖精の立ち絵(背景の手前) */
+#yousei {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#yousei img {
+  position: absolute;
+  top: 40px;
+  right: -290px;
+  max-width: none;
+  height: min(300dvh, 1600px);
+}
+
+/* セリフ窓
+   ※ translateY(300px) は位置合わせの手調整の値(元のコードの「多分ここ」の箇所) */
+#tutorialWindow {
+  position: fixed;
+  right: var(--edge);
+  bottom: max(0px, calc(var(--edge) - 28px));
+  left: var(--edge);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  min-height: clamp(150px, 30vh, 260px);
+  padding: 0;
+  color: #fff;
+  font-size: clamp(16px, 2.4vw, 24px);
+  text-align: center;
+  background: rgba(45, 106, 79, 0.8);
+  cursor: pointer;
+}
+
+#tutorialText {
+  margin: 0;
+  font-size: inherit;
+}
+
+#tutorialSimpleAccounts {
+  position: absolute;
+  bottom: calc(clamp(150px, 30vh, 260px) + 12px);
+  left: 50%;
+  z-index: 3;
+  width: min(80vw, 680px);
+  max-height: min(32vh, 280px);
+  object-fit: contain;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+#tutorialPanel.show-tutorial-account-image #tutorialSimpleAccounts {
+  animation: tutorial-account-pop 0.3s ease-out forwards;
+}
+
+@keyframes tutorial-account-pop {
+  0% {
+    opacity: 0;
+    visibility: visible;
+    transform: translateX(-50%) scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+
+/*修正いつかやる*/
+#tutorialChoices {
+  background: rgba(0, 0, 0, 0.5);
+  position: absolute;
+  z-index: 3;
+  bottom: 280px;
+  left: 50%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  transform: translateX(-50%);
+}
+
+#tutorialChoices button {
+  min-width: 120px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid #e9c46a;
+  border-radius: 8px;
+  color: #3d2b1f;
+  font: inherit;
+  font-weight: bold;
+  background: linear-gradient(135deg, #fff3bf, #e9c46a);
+  box-shadow: 3px 4px 0 rgba(139, 94, 60, 0.45);
+  cursor: pointer;
+}
+
+#tutorialFeedback {
+  min-height: 1.5em;
+  font-weight: bold;
+}
+
+#tutorialGuide {
+  position: absolute;
+  z-index: 3;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+#tutorialCloseBtn {
+  position: absolute;
+  z-index: 2;
+  bottom: 44px;
+  left: 50%;
+  padding: 10px 24px;
+  transform: translateX(-50%);
+}
+
+/* 横向きで画面が低いとき */
+@media (orientation: landscape) and (max-height: 540px) {
+  #tutorialPanel {
+    padding: clamp(8px, 2.2dvh, 16px) 16px;
+  }
+
+  #tutorialPanel h2 {
+    top: 0;
+    margin: 0 0 4px;
+    font-size: clamp(16px, 4.8dvh, 24px);
+  }
+
+  #yousei img {
+    top: 3dvh;
+    right: calc(3vw - 35.1dvh);
+    height: 155dvh;
+  }
+
+  #tutorialWindow {
+    bottom: 4px;
+    height: clamp(92px, 28dvh, 132px);
+    min-height: clamp(92px, 28dvh, 132px);
+    max-height: 34dvh;
+    padding: 28px 14px 22px;
+    font-size: clamp(12px, 3.4dvh, 17px);
+  }
+
+  #tutorialText {
+    margin: 0;
+    max-height: 100%;
+    overflow: auto;
+    line-height: 1.45;
+  }
+
+  #tutorialSimpleAccounts {
+    bottom: calc(clamp(92px, 28dvh, 132px) + 50px);
+    width: min(50vw, 460px);
+    max-height: calc(100dvh - clamp(92px, 28dvh, 132px) - 70px);
+  }
+
+  #tutorialChoices {
+    bottom: calc(max(92px, 28dvh) + 42px);
+    gap: 8px;
+    margin-top: 0;
+    padding: 5px 8px;
+  }
+
+  #tutorialChoices button {
+    min-width: 88px;
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: clamp(12px, 3.2dvh, 15px);
+  }
+
+  #tutorialFeedback {
+    position: relative;
+    z-index: 3;
+    max-width: min(460px, 56vw);
+    margin: 4px auto;
+    font-size: clamp(11px, 3.1dvh, 15px);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  }
+
+  #tutorialGuide {
+    bottom: 7px;
+    font-size: clamp(10px, 2.6dvh, 13px);
+  }
+
+  #tutorialCloseBtn {
+    bottom: calc(max(92px, 28dvh) + 42px);
+    padding: 5px 16px;
+    font-size: clamp(12px, 3.4dvh, 15px);
+  }
+}
